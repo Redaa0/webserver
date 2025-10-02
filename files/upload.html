@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Raw File Upload</title>
+  <style>
+    body {
+      background: #f4f6fb;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .upload-container {
+      background: #fff;
+      padding: 2rem 2.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+      max-width: 500px;
+      width: 100%;
+    }
+    h1 {
+      color: #2d3a4b;
+      margin-bottom: 0.5rem;
+      font-size: 1.7rem;
+      letter-spacing: 1px;
+    }
+    input[type="file"] {
+      padding: 0.5rem;
+      border-radius: 6px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      font-size: 1rem;
+      width: 100%;
+      max-width: 300px;
+    }
+    button {
+      background: linear-gradient(90deg, #4f8cff 0%, #2355d8 100%);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.7rem 2.2rem;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      box-shadow: 0 2px 8px rgba(79,140,255,0.08);
+    }
+    button:hover {
+      background: linear-gradient(90deg, #2355d8 0%, #4f8cff 100%);
+    }
+    button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+    #status {
+      margin-top: 0.5rem;
+      font-size: 1rem;
+      color: #2355d8;
+      min-height: 1.2em;
+      text-align: center;
+      width: 100%;
+    }
+    .response-container {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      max-width: 600px;
+      width: 100%;
+      margin-top: 20px;
+    }
+    .success {
+      color: #2ca84a;
+    }
+    .error {
+      color: #d82c2c;
+    }
+    .back-btn {
+      background: linear-gradient(90deg, #6c757d 0%, #495057 100%);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.7rem 2.2rem;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 20px;
+    }
+    .back-btn:hover {
+      background: linear-gradient(90deg, #495057 0%, #6c757d 100%);
+    }
+    .hidden {
+      display: none;
+    }
+    .debug-info {
+      background: #f8f9fa;
+      border: 1px solid #dee2e6;
+      border-radius: 6px;
+      padding: 1rem;
+      margin-top: 1rem;
+      font-family: monospace;
+      font-size: 0.9rem;
+      color: #495057;
+    }
+  </style>
+</head>
+<body>
+  <div class="upload-container" id="uploadForm">
+    <h1>Upload a File</h1>
+    <input type="file" id="fileInput">
+    <button onclick="upload()" id="uploadBtn">Upload Raw</button>
+    <div id="status"></div>
+    <div id="debugInfo" class="debug-info hidden"></div>
+  </div>
+  
+  <div class="response-container hidden" id="responseContainer">
+    <div id="responseContent"></div>
+    <button class="back-btn" onclick="goBack()">Go Back</button>
+  </div>
+
+  <script>
+    function getUploadUrl(filename) {
+      const encodedFilename = encodeURIComponent(filename);
+      const currentPath = window.location.pathname;
+      
+      // Get the directory of the current path
+      const currentDir = currentPath.substring(0, currentPath.lastIndexOf('/') + 1);
+      
+      // Create relative upload URL
+      // const uploadUrl = `${currentDir}/${encodedFilename}`;
+      const uploadUrl = `${currentDir}${encodedFilename}`;
+      
+      // Debug info
+      const debugInfo = document.getElementById('debugInfo');
+      debugInfo.innerHTML = `
+        <strong>Debug Info:</strong><br>
+        Current URL: ${window.location.href}<br>
+        Current Path: ${currentPath}<br>
+        Current Directory: ${currentDir}<br>
+        Upload URL: ${uploadUrl}
+      `;
+      debugInfo.classList.remove('hidden');
+      
+      return uploadUrl;
+    }
+
+    async function upload() {
+      const input = document.getElementById('fileInput');
+      const file = input.files[0];
+      const status = document.getElementById('status');
+      const uploadBtn = document.getElementById('uploadBtn');
+      
+      status.textContent = '';
+      status.className = '';
+
+      if (!file) {
+        status.className = 'error';
+        status.textContent = 'Please select a file.';
+        return;
+      }
+
+      status.className = '';
+      status.textContent = 'Uploading...';
+      uploadBtn.disabled = true;
+      uploadBtn.textContent = 'Uploading...';
+
+      const uploadUrl = getUploadUrl(file.name);
+
+      try {
+        const response = await fetch(uploadUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/octet-stream'
+          },
+          body: file
+        });
+
+        if (response.ok) {
+          const result = await response.text();
+          
+          // Check if the response is HTML
+          if (result.trim().startsWith('<!DOCTYPE html>') || result.trim().startsWith('<html>')) {
+            // Display the HTML response properly
+            showResponse(result);
+          } else {
+            // Display as text
+            status.className = 'success';
+            status.textContent = 'Upload finished: ' + result;
+          }
+        } else {
+          throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+      } catch (error) {
+        status.className = 'error';
+        status.textContent = 'Upload failed: ' + error.message;
+      } finally {
+        uploadBtn.disabled = false;
+        uploadBtn.textContent = 'Upload Raw';
+      }
+    }
+
+    function showResponse(htmlContent) {
+      const uploadForm = document.getElementById('uploadForm');
+      const responseContainer = document.getElementById('responseContainer');
+      const responseContent = document.getElementById('responseContent');
+      
+      // Hide upload form and show response
+      uploadForm.classList.add('hidden');
+      responseContainer.classList.remove('hidden');
+      
+      // Insert the HTML response
+      responseContent.innerHTML = htmlContent;
+    }
+
+    function goBack() {
+      const uploadForm = document.getElementById('uploadForm');
+      const responseContainer = document.getElementById('responseContainer');
+      const status = document.getElementById('status');
+      const fileInput = document.getElementById('fileInput');
+      const debugInfo = document.getElementById('debugInfo');
+      
+      // Show upload form and hide response
+      uploadForm.classList.remove('hidden');
+      responseContainer.classList.add('hidden');
+      
+      // Reset form
+      status.textContent = '';
+      status.className = '';
+      fileInput.value = '';
+      debugInfo.classList.add('hidden');
+    }
+
+    // Allow Enter key to trigger upload
+    document.addEventListener('keypress', function(event) {
+      if (event.key === 'Enter' && !document.getElementById('uploadBtn').disabled) {
+        upload();
+      }
+    });
+  </script>
+</body>
+</html>

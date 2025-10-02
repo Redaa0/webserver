@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>400 - Bad Request</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+        }
+
+        .error-container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 90%;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .error-code {
+            font-size: 8rem;
+            font-weight: 900;
+            color: #f39c12;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            animation: shake 1s ease-in-out infinite alternate;
+        }
+
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-3px); }
+            100% { transform: translateX(0); }
+        }
+
+        .error-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .error-message {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .home-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #f39c12, #e67e22);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(243, 156, 18, 0.3);
+            margin-right: 15px;
+        }
+
+        .home-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(243, 156, 18, 0.4);
+            background: linear-gradient(45deg, #e67e22, #f39c12);
+        }
+
+        .retry-button {
+            display: inline-block;
+            background: transparent;
+            color: #f39c12;
+            border: 2px solid #f39c12;
+            padding: 13px 28px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .retry-button:hover {
+            background: #f39c12;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .illustration {
+            margin: 40px 0;
+            font-size: 4rem;
+            opacity: 0.7;
+        }
+
+        .details {
+            margin-top: 30px;
+            padding: 20px;
+            background: #fef9e7;
+            border: 1px solid #f1c40f;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            color: #7d6608;
+        }
+
+        .tips-list {
+            text-align: left;
+            margin-top: 15px;
+        }
+
+        .tips-list li {
+            margin: 8px 0;
+            padding-left: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .error-code {
+                font-size: 6rem;
+            }
+            
+            .error-title {
+                font-size: 2rem;
+            }
+            
+            .error-container {
+                padding: 40px 20px;
+            }
+
+            .home-button, .retry-button {
+                display: block;
+                margin: 10px auto;
+                width: fit-content;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="error-container">
+        <div class="error-code">400</div>
+        <h1 class="error-title">Bad Request</h1>
+        <div class="illustration">⚠️</div>
+        <p class="error-message">
+            Whoops! Something went wrong with your request. The server couldn't understand 
+            what you were asking for due to invalid syntax or malformed request.
+        </p>
+        <a href="/" class="home-button">← Back to Home</a>
+        <button class="retry-button" onclick="window.location.reload()">Try Again</button>
+        
+        <div class="details">
+            <strong>🔧 How to fix this:</strong>
+            <ul class="tips-list">
+                <li>Check the URL for any typos or special characters</li>
+                <li>Make sure you're using the correct HTTP method</li>
+                <li>Verify that any form data is properly formatted</li>
+                <li>Clear your browser cache and cookies</li>
+                <li>If uploading files, check the file size and format</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

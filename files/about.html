@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About This Server</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #eaf0f6;
+      color: #2b2b2b;
+      padding: 40px;
+    }
+
+    h1 {
+      color: #0070c9;
+    }
+
+    .box {
+      background-color: #ffffff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+      margin-top: 20px;
+    }
+
+    p {
+      font-size: 1.1em;
+      line-height: 1.5em;
+    }
+
+    .highlight {
+      background-color: #f7f7f7;
+      border-left: 5px solid #0070c9;
+      padding: 10px 15px;
+      margin-top: 20px;
+      font-family: monospace;
+      color: #333;
+    }
+
+    .footer {
+      margin-top: 40px;
+      font-size: 0.85em;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+  <h1>🌐 About This Web Server</h1>
+  <div class="box">
+    <p>This page is served by your custom <strong>webserv</strong> project.</p>
+    <p>It’s a simple demonstration that your server can correctly handle file requests beyond <code>index.html</code>.</p>
+
+    <div class="highlight">
+      Request Path: <code>/about.html</code><br>
+      Content-Type: <code>text/html</code><br>
+      HTTP Version: <code>HTTP/1.1</code>
+    </div>
+  </div>
+
+  <div class="footer">
+    This page is served statically. Add more routes or test autoindex and CGI next!
+  </div>
+</body>
+</html>
+
